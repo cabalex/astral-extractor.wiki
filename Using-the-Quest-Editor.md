@@ -48,8 +48,8 @@ Below the tasks, you'll see:
 
 ## Astral Chain Tasks 101
 
-Tasks are made up of LineLists, which themselves are made up of Commands. If a task is enabled and works in advance, LineList 0 will be called.
-Each task, when called, is looped indefinitely until the task is unloaded, or another LineList is called (see EXEC 2).
+Tasks are made up of LineLists, which themselves are made up of Commands. When the quest is loaded, LineList 0 of Task 0 will be run unless it is disabled.
+Each task, when called, is looped indefinitely until the task is unloaded, or another LineList is called (see EXEC 2). Only one LineList per quest can be run at a time, however multiple quests can be running at a single time. EXEC 30 ("Call Task [number] (type [number])") will run every LineList in a Task before continuing, so it's important to use EXEC 37 ("Return") to end your LineLists so the game doesn't get stuck on it.
 
 Tasks are made up of mainly two command types:
 * "IF" commands - Blocks that check a certain parameter is true, such as "Did cutscene XXXX play?", "are there <= 0 Ems left alive in this EmSet?", "Has this flag been set to true?", etc.
@@ -69,3 +69,6 @@ If a Task has an IF or an EXEC that isn't in the database, it will show up with 
 * **X, Y, and Z is determined differently from programs like Blender.** X and Y are the horizontal axes, while Z is the vertical axis.
 * **Determining the Z position (vertical height) of Ems can be tricky.** In the future I would like to add height maps for easier placement, but for now it's just trial and error in terms of placement if you're making something from scratch.
 * **Thank you for using my Astral Extractor!** It's been a passion project of mine for a long time, and I'm glad someone other than me is finally using it, haha. Enjoy it, and report anything you find that is amiss. Happy modding/exploring!
+
+
+#### Need more help? [Contact me on Discord `cabalex#1538`](https://discordapp.com/users/226534507883397120/)
