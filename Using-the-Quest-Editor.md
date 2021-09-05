@@ -50,7 +50,7 @@ Below the tasks, you'll see:
 
 Tasks are made up of LineLists, which themselves are made up of Commands. When the quest is loaded, LineList 0 of every task will be run (unless that task was disabled).
 
-Each task, when called, is looped indefinitely until the task is unloaded, or another LineList is called (see EXEC 2). Only one LineList per quest can be run at a time, however multiple quests can be running at a single time. EXEC 30 ("Call Task [number] (type [number])") will run every LineList in a Task before continuing, so it's important to use EXEC 37 ("Return") to end your LineLists so the game doesn't get stuck on it.
+Each task, when called, is looped indefinitely until the task is unloaded, or another LineList is called (see EXEC 2). Multiple quests and LineLists within quests can be running at a single time.
 
 Tasks are made up of mainly two command types:
 * "IF" commands - Blocks that check a certain parameter is true, such as "Did cutscene XXXX play?", "are there <= 0 Ems left alive in this EmSet?", "Has this flag been set to true?", etc.
@@ -71,7 +71,7 @@ Let's take R1-1, or `quest2c01.dat`, as an example (since it's the simplest). Na
 
 Here's the first few tasks. All these are really saying are:
 * Load EmSet 0, 1, and 2.
-* Execute the next LineList in sequence (in this case, it'd be in the next task).
+* Execute the next LineList in sequence (end this task's linelists).
 
 ![task 3](https://i.imgur.com/YdO28FB.png)
 
@@ -90,7 +90,7 @@ Here's where stuff gets interesting:
 * LineList 3
   * Increment the case progression hash.
   * Load EmSet groups #11 and #12.
-  * Execute the next LineList (in Task #4).
+  * Execute the next LineList (end this task's linelists).
 
 ![task 4](https://i.imgur.com/YxQLrRj.png)
 
@@ -101,7 +101,7 @@ Here's where stuff gets interesting:
   * Wait 3 seconds.
   * Then, load EmSet groups #15 and #5.
   * Increment the case progression hash.
-  * Then, execute the next LineList (in Task #5).
+  * Then, execute the next LineList (end this task's linelists).
 
 ![task 5](https://i.imgur.com/ZGLI68G.png)
 
@@ -113,6 +113,7 @@ This case also has a gold slime:
 
 ![task 6](https://i.imgur.com/7AGdMzQ.png)
 
+Since all tasks are loaded at once, this doesn't need to be called from somewhere else. (EXEC 2's wording can be a bit confusing)
 * Is the player in Area #0 of Area group #5?
 * If so, load EmSet groups #26 and #28.
 
