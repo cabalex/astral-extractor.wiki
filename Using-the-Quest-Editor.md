@@ -48,7 +48,8 @@ Below the tasks, you'll see:
 
 ## Astral Chain Tasks 101
 
-Tasks are made up of LineLists, which themselves are made up of Commands. When the quest is loaded, LineList 0 of Task 0 will be run unless it is disabled.
+Tasks are made up of LineLists, which themselves are made up of Commands. When the quest is loaded, LineList 0 of every task will be run (unless that task was disabled).
+
 Each task, when called, is looped indefinitely until the task is unloaded, or another LineList is called (see EXEC 2). Only one LineList per quest can be run at a time, however multiple quests can be running at a single time. EXEC 30 ("Call Task [number] (type [number])") will run every LineList in a Task before continuing, so it's important to use EXEC 37 ("Return") to end your LineLists so the game doesn't get stuck on it.
 
 Tasks are made up of mainly two command types:
@@ -61,8 +62,70 @@ These two command types make up all of the commands that the game can run. I won
 * **EXEC 5) Load GroupNo [number] (setMax [false])** - Loads an EmSet by its GroupNo (the number next to the Ems in the set). I still don't know what setMax does. :thinking:
 * **EXEC 20) Set counter at Hash [Hash] to [Value] (counter type [number])** - Changes a counter's value by its hash. **IMPORTANT: THIS IS USED FOR PROGRESSING STORY PROGRESSION!** Counter type 0 will increment the counter regardless of the value inputted, while counter type 1 will set it to a specific value. Again, the main progression hash is `F154745`.
 
+### An example of a Quest in action
+Let's take R1-1, or `quest2c01.dat`, as an example (since it's the simplest). Names have been translated to English for simplicity.
+
+![task 0](https://i.imgur.com/FOlYAOy.png)
+![task 1](https://i.imgur.com/iOnOytx.png)
+![task 2](https://i.imgur.com/VfIlb9o.png)
+
+Here's the first few tasks. All these are really saying are:
+* Load EmSet 0, 1, and 2.
+* Execute the next LineList in sequence (in this case, it'd be in the next task).
+
+![task 3](https://i.imgur.com/YdO28FB.png)
+
+Here's where stuff gets interesting:
+* LineList 0
+  * Repeatedly check if the player is in the first Area of GroupNo 0 (check the "Areas" tab). This is the trigger in the game world that will trigger everything after it.
+  * Once this succeeds, load EmSet groups #6 and #9.
+  * Then, execute LineList 1.
+* LineList 1
+  * Repeatedly check if player is in Area #5 of GroupNo 0 (see above)
+  * Once this succeeds, load groups #5 and #7, increment hash `58C347E4` (the hash used for this specific case's progression)
+  * Then, execute LineList 2.
+* LineList 2
+  * Are all the enemies in EmSet groups #6 and #9 defeated?
+  * If so, wait 3 seconds, then call LineList 3.
+* LineList 3
+  * Increment the case progression hash.
+  * Load EmSet groups #11 and #12.
+  * Execute the next LineList (in Task #4).
+
+![task 4](https://i.imgur.com/YxQLrRj.png)
+
+* LineList 0
+  * Are all the enemies in EmSet group #11 defeated?
+  * If so, execute LineList 1.
+* LineList 1
+  * Wait 3 seconds.
+  * Then, load EmSet groups #15 and #5.
+  * Increment the case progression hash.
+  * Then, execute the next LineList (in Task #5).
+
+![task 5](https://i.imgur.com/ZGLI68G.png)
+
+This is mostly the same as Task #3, with some notable exceptions.
+* EXEC 35 is currently unknown in purpose.
+* EXEC 46 removes the "pin" from the map, and with cases, shows the case result screen. In non-File 12 cases, most cases trigger EXEC 45, which triggers the case start animation as well.
+
+This case also has a gold slime:
+
+![task 6](https://i.imgur.com/7AGdMzQ.png)
+
+* Is the player in Area #0 of Area group #5?
+* If so, load EmSet groups #26 and #28.
+
+***Now, notice how the game doesn't check in the tasks to see if the case counter was incremented, or if any flags were set.*** So, technically, if you could sequence break and get to the last area of the case, you could skip the rest of it, right?
+
+As it turns out... **yes!** ([Sequence breaking](https://twitter.com/Cabalex4/status/1434395748838281219) - [Then, having the case end prematurely afterward](https://twitter.com/Cabalex4/status/1434395972050702341)
+
+And that is how you find a sequence break in the game! Sadly, sequence breaks in the real game are few and far in between, but give it a shot and try to find a few!
+
 ### Unknown IFs/EXECs?
 If a Task has an IF or an EXEC that isn't in the database, it will show up with "Unknown IF XX" or "Unknown EXEC XX". **Tasks with UNKNOWN IF/EXEC blocks will not be saved!** Hopefully you should not run into these very often, but keep this in mind when editing.
+
+Note that some are marked UNKNOWN, but are not "Unknown IF" and "Unknown EXEC" (e.g. EXEC 35). These have been deliberately added but their purpose is unknown; they will save properly.
 
 # Miscellaneous
 * **Page Google Translate (chrome) is supported in full.** Right click the page and click "Translate to English". It'll only translate the parts in Japanese, so you don't have to worry about it translating everything on the page.
