@@ -48,11 +48,11 @@ Below the tasks, you'll see:
 
 ## Astral Chain Tasks 101
 
-Tasks are made up of LineLists, which themselves are made up of Commands. When the quest is loaded, LineList 0 of every task will be run (unless that task was disabled).
+Tasks are made up of LineLists, which themselves are made up of Commands. When the quest is loaded, LineList 0 of every task will be run (unless that task does not `WorkInAdvanced`).
 
 Each task, when called, is looped indefinitely until the task is unloaded, or another LineList is called (see EXEC 2). Multiple quests and LineLists within quests can be running at a single time.
 
-Tasks are made up of mainly two command types:
+Tasks are made up of two command types:
 * "IF" commands - Blocks that check a certain parameter is true, such as "Did cutscene XXXX play?", "are there <= 0 Ems left alive in this EmSet?", "Has this flag been set to true?", etc.
 * "EXEC" commands - Blocks that run a certain command that affects the game, such as "Wait X seconds", "Load EmSet #XX",  "Set flag X to true", etc. It can even do crucial things such as "Load the file result screen" or "Load quest XXXX in environment XXX", and much more!
 
@@ -119,7 +119,7 @@ Since all tasks are loaded at once, this doesn't need to be called from somewher
 
 ***Now, notice how the game doesn't check in the tasks to see if the case counter was incremented, or if any flags were set.*** So, technically, if you could sequence break and get to the last area of the case, you could skip the rest of it, right?
 
-As it turns out... **yes!** ([Sequence breaking](https://twitter.com/Cabalex4/status/1434395748838281219) - [Then, having the case end prematurely afterward](https://twitter.com/Cabalex4/status/1434395972050702341)
+As it turns out... **yes!** ([Sequence breaking](https://twitter.com/Cabalex4/status/1434395748838281219) - [Then, having the case end prematurely afterward](https://twitter.com/Cabalex4/status/1434395972050702341))
 
 And that is how you find a sequence break in the game! Sadly, sequence breaks in the real game are few and far in between, but give it a shot and try to find a few!
 
@@ -128,7 +128,16 @@ If a Task has an IF or an EXEC that isn't in the database, it will show up with 
 
 Note that some are marked UNKNOWN, but are not "Unknown IF" and "Unknown EXEC" (e.g. EXEC 35). These have been deliberately added but their purpose is unknown; they will save properly.
 
-# Miscellaneous
+# Troubleshooting / FAQ
+## "This Em/Area isn't referenced in any Task"
+This means that the extractor couldn't find any mention of this object in the Task List. This can be for a variety of reasons:
+* The object is loaded by other means, like through a cutscene.
+* The object is mentioned in a Command type that is not recognized by the parser.
+* The extractor can't find the object. This sometimes happens with large projects, or ones that you've modified.
+* The object is just unused.
+## The Task Editor doesn't show up, just a grey screen
+This has to do with how I load the block editor- for some reason, it loads improperly and doesn't display. The only fix I have for this is to **reload the page and try again**, though I am looking into solutions for this problem.
+## Miscellaneous
 * **Page Google Translate (chrome) is supported in full.** Right click the page and click "Translate to English". It'll only translate the parts in Japanese, so you don't have to worry about it translating everything on the page.
 * **X, Y, and Z is determined differently from programs like Blender.** X and Y are the horizontal axes, while Z is the vertical axis.
 * **Determining the Z position (vertical height) of Ems can be tricky.** In the future I would like to add height maps for easier placement, but for now it's just trial and error in terms of placement if you're making something from scratch.
